@@ -163,7 +163,7 @@ export default {
       'purge', 'nocache', 'force'
     ];
     trackingParams.forEach(p => cleanCacheUrl.searchParams.delete(p));
-    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.1');
+    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.2');
     cleanCacheUrl.searchParams.set('__cf_aud', audienceSegment);
     cleanCacheUrl.searchParams.sort();
     const cacheKey = new Request(cleanCacheUrl.toString(), request);
@@ -252,7 +252,12 @@ export default {
       '/sitemap_index': '/sitemap_index.xml',
       '/sitemap_index/': '/sitemap_index.xml',
       '/sitemap-index': '/sitemap_index.xml',
-      '/sitemap-index/': '/sitemap_index.xml'
+      '/sitemap-index/': '/sitemap_index.xml',
+      '/lodha_real': '/',
+      '/lodha_full': '/',
+      '/lodha_amenities': '/#amenities',
+      '/lodha_gallery': '/#gallery',
+      '/lodha_location': '/#location'
     };
     if (DIRECTORY_REDIRECTS[pathname]) {
       return Response.redirect(`https://${CANONICAL_HOST}${DIRECTORY_REDIRECTS[pathname]}`, 301);
@@ -409,13 +414,19 @@ export default {
 
       let targetXml = null;
 
+      if (PROGRAMMATIC_INDEX_PATHS.has(baseXmlPath) || chunkMatch) {
+        return new Response('Gone', {
+          status: 410,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'public, max-age=86400'
+          }
+        });
+      }
+
       if (MASTER_INDEX_PATHS.has(baseXmlPath)) {
         targetXml = getMasterSitemapIndex(CANONICAL_HOST);
-      } else if (PROGRAMMATIC_INDEX_PATHS.has(baseXmlPath)) {
-        targetXml = getProgrammaticSitemapIndex(CANONICAL_HOST);
-      } else if (chunkMatch) {
-        const chunkIdx = parseInt(chunkMatch[1], 10);
-        targetXml = getProgrammaticSitemapChunk(chunkIdx, CANONICAL_HOST);
       } else if (baseXmlPath === '/sitemap.xml' || baseXmlPath === '/sitemap-core.xml' || baseXmlPath === '/sitemap-articles.xml' || baseXmlPath === '/sitemap-images.xml') {
         try {
           const sitemapReq = new Request(new URL(baseXmlPath, request.url), request);
@@ -592,7 +603,7 @@ export default {
             const list = [new Request(baseUri)];
             for (const aud of audienceList) {
               const u = new URL(baseUri);
-              u.searchParams.set('__cf_ver', 'v4.1');
+              u.searchParams.set('__cf_ver', 'v4.2');
               u.searchParams.set('__cf_aud', aud);
               list.push(new Request(u.toString()));
             }
@@ -976,7 +987,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
         progHeaders.set('X-Environment', 'production');
       }
 
-      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.1');
+      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2');
       progHeaders.set('X-Canonical-Host', CANONICAL_HOST);
       progHeaders.set('X-Staging-Host', STAGING_HOST);
       progHeaders.set('X-Subdomain-Hardening', 'Enforced-altero.newlaunches.in-and-alterowakad.pages.dev');
@@ -1094,7 +1105,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
           'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
           'X-Canonical-Host': CANONICAL_HOST,
           'X-Staging-Host': STAGING_HOST,
-          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.1'
+          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2'
         }
       }
     );
@@ -1158,7 +1169,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
       headers.set('X-Environment', 'production');
     }
 
-    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.1');
+    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2');
     headers.set('Alt-Svc', 'h3=":443"; ma=86400');
     headers.set('Cache-Tag', 'lodha-altero-main, lodha-altero-root, lodha-altero-pune, lodha-altero-wakad, lodha-altero-west-pune, lodha-altero-hinjewadi, lodha-altero-baner, lodha-altero-ecosystem');
     headers.set('X-Viewer-Country', viewerCountry);
@@ -1321,9 +1332,9 @@ Please connect me with the sales director and share official MahaRERA P521000796
         "/articles/lodha-pune-residential-ecosystem",
         "/articles/wakad-hinjewadi-luxury-3bhk-4bhk-5bhk-carpet-area-analysis",
         "/articles/pune-luxury-real-estate-market-report-wakad-hinjewadi-baner",
-        "/residences/3-bhk-luxury-wakad",
-        "/pricing/lodha-wakad-cost-sheet",
-        "/transit/hinjewadi-it-park-commute"
+        "/privacy-policy",
+        "/terms-and-conditions",
+        "/disclaimer"
       ],
       "eagerness": "moderate"
     }

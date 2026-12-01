@@ -2477,7 +2477,7 @@ export function renderProgrammaticPage(url, pageData) {
           }
         },
         "datePublished": "2026-09-24",
-        "dateModified": "2026-09-25",
+        "dateModified": "2026-12-01",
         "mainEntityOfPage": canonicalUrl
       },
       {
@@ -2523,13 +2523,6 @@ export function renderProgrammaticPage(url, pageData) {
           "@type": "GeoCoordinates",
           "latitude": 18.5987,
           "longitude": 73.7684
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "128",
-          "bestRating": "5",
-          "worstRating": "1"
         }
       }
     ]

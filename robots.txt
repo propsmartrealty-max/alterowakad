@@ -22,22 +22,9 @@ User-agent: GoogleOther-Image
 User-agent: GoogleOther-Video
 Allow: /
 Allow: /articles/
-Allow: /transit/
-Allow: /residences/
-Allow: /pricing/
-Allow: /compare/
-Allow: /amenities/
-Allow: /nri/
-Allow: /corporate/
-Allow: /investment/
-Allow: /lifestyle/
-Allow: /vastu/
-Allow: /schools/
-Allow: /healthcare/
 Allow: /privacy-policy
 Allow: /terms-and-conditions
 Allow: /disclaimer
-Allow: /sitemaps/
 Allow: /manifest.webmanifest
 Allow: /sw.js
 Allow: /index.md
@@ -46,14 +33,14 @@ Allow: /assets/plans/
 Allow: /assets/gallery/
 Allow: /assets/logos/
 Allow: /sitemap_index.xml
-Allow: /sitemap-index.xml
 Allow: /sitemap.xml
-Allow: /sitemap-core.xml
 Allow: /sitemap-articles.xml
 Allow: /sitemap-images.xml
-Allow: /*.xml
-Allow: /*.xml.gz
 Allow: /feed.xml
+Disallow: /_edge/
+Disallow: /sitemaps/
+Disallow: /sitemap-programmatic.xml
+Disallow: /lodha_
 
 # ==============================================================================
 # 2. Microsoft Bing & Yahoo Ecosystem
@@ -66,6 +53,9 @@ Allow: /
 Allow: /articles/
 Allow: /assets/
 Allow: /e9a3b8c7d6e54f3a2b1c0d9e8f7a6b5c.txt
+Disallow: /_edge/
+Disallow: /sitemaps/
+Disallow: /sitemap-programmatic.xml
 
 # ==============================================================================
 # 3. Apple Ecosystem & Regional Search Engines
@@ -80,6 +70,8 @@ User-agent: SeznamBot
 Allow: /
 Allow: /articles/
 Allow: /assets/
+Disallow: /_edge/
+Disallow: /sitemaps/
 
 # ==============================================================================
 # 4. Generative Engine Optimization (GEO) & AI Search Agents
@@ -109,6 +101,7 @@ Allow: /llms-full.txt
 Allow: /articles/
 Allow: /assets/
 Allow: /_edge/knowledge-graph.json
+Disallow: /sitemaps/
 
 # ==============================================================================
 # 5. Parasitic Scrapers & Bad Bots Blocked (Bandwidth & Server Priority Guard)
@@ -133,16 +126,6 @@ Disallow: /
 User-agent: *
 Allow: /
 Allow: /articles/
-Allow: /transit/
-Allow: /residences/
-Allow: /pricing/
-Allow: /compare/
-Allow: /amenities/
-Allow: /nri/
-Allow: /vastu/
-Allow: /investment/
-Allow: /schools/
-Allow: /healthcare/
 Allow: /privacy-policy
 Allow: /terms-and-conditions
 Allow: /disclaimer
@@ -157,13 +140,12 @@ Allow: /_edge/knowledge-graph.json
 Allow: /_edge/health
 Allow: /_edge/status
 Disallow: /_edge/
+Disallow: /sitemaps/
+Disallow: /sitemap-programmatic.xml
+Disallow: /lodha_
 
 # ==============================================================================
-# 7. Sitemaps & Feeds Indexation
+# 7. Canonical Master Sitemap Index & Feed
 # ==============================================================================
 Sitemap: https://altero.newlaunches.in/sitemap_index.xml
-Sitemap: https://altero.newlaunches.in/sitemap.xml
-Sitemap: https://altero.newlaunches.in/sitemap-core.xml
-Sitemap: https://altero.newlaunches.in/sitemap-articles.xml
-Sitemap: https://altero.newlaunches.in/sitemap-images.xml
 Sitemap: https://altero.newlaunches.in/feed.xml
