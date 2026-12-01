@@ -163,7 +163,7 @@ export default {
       'purge', 'nocache', 'force'
     ];
     trackingParams.forEach(p => cleanCacheUrl.searchParams.delete(p));
-    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.2');
+    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.3');
     cleanCacheUrl.searchParams.set('__cf_aud', audienceSegment);
     cleanCacheUrl.searchParams.sort();
     const cacheKey = new Request(cleanCacheUrl.toString(), request);
@@ -195,6 +195,12 @@ export default {
     const isStaticAsset = /\.(jpe?g|png|webp|avif|gif|svg|ico|css|js|map|xml|txt|json|webmanifest|woff2?|ttf|eot|pdf)$/i.test(pathname);
     if (!isStaticAsset && /[A-Z]/.test(pathname) && !/^\/google[a-zA-Z0-9_\-]+\.html$/i.test(pathname)) {
       url.pathname = pathname.toLowerCase();
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // 0.2 Normalize accidental duplicate /articles/articles/ path from legacy relative links
+    if (pathname.startsWith('/articles/articles/')) {
+      url.pathname = pathname.replace(/^\/articles\/articles\//, '/articles/');
       return Response.redirect(url.toString(), 301);
     }
 
@@ -603,7 +609,7 @@ export default {
             const list = [new Request(baseUri)];
             for (const aud of audienceList) {
               const u = new URL(baseUri);
-              u.searchParams.set('__cf_ver', 'v4.2');
+              u.searchParams.set('__cf_ver', 'v4.3');
               u.searchParams.set('__cf_aud', aud);
               list.push(new Request(u.toString()));
             }
@@ -987,7 +993,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
         progHeaders.set('X-Environment', 'production');
       }
 
-      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2');
+      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3');
       progHeaders.set('X-Canonical-Host', CANONICAL_HOST);
       progHeaders.set('X-Staging-Host', STAGING_HOST);
       progHeaders.set('X-Subdomain-Hardening', 'Enforced-altero.newlaunches.in-and-alterowakad.pages.dev');
@@ -1105,7 +1111,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
           'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
           'X-Canonical-Host': CANONICAL_HOST,
           'X-Staging-Host': STAGING_HOST,
-          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2'
+          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3'
         }
       }
     );
@@ -1169,7 +1175,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
       headers.set('X-Environment', 'production');
     }
 
-    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.2');
+    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3');
     headers.set('Alt-Svc', 'h3=":443"; ma=86400');
     headers.set('Cache-Tag', 'lodha-altero-main, lodha-altero-root, lodha-altero-pune, lodha-altero-wakad, lodha-altero-west-pune, lodha-altero-hinjewadi, lodha-altero-baner, lodha-altero-ecosystem');
     headers.set('X-Viewer-Country', viewerCountry);
