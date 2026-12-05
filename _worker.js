@@ -163,7 +163,7 @@ export default {
       'purge', 'nocache', 'force'
     ];
     trackingParams.forEach(p => cleanCacheUrl.searchParams.delete(p));
-    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.3');
+    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.4');
     cleanCacheUrl.searchParams.set('__cf_aud', audienceSegment);
     cleanCacheUrl.searchParams.sort();
     const cacheKey = new Request(cleanCacheUrl.toString(), request);
@@ -609,7 +609,7 @@ export default {
             const list = [new Request(baseUri)];
             for (const aud of audienceList) {
               const u = new URL(baseUri);
-              u.searchParams.set('__cf_ver', 'v4.3');
+              u.searchParams.set('__cf_ver', 'v4.4');
               u.searchParams.set('__cf_aud', aud);
               list.push(new Request(u.toString()));
             }
@@ -993,7 +993,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
         progHeaders.set('X-Environment', 'production');
       }
 
-      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3');
+      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.4');
       progHeaders.set('X-Canonical-Host', CANONICAL_HOST);
       progHeaders.set('X-Staging-Host', STAGING_HOST);
       progHeaders.set('X-Subdomain-Hardening', 'Enforced-altero.newlaunches.in-and-alterowakad.pages.dev');
@@ -1111,7 +1111,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
           'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
           'X-Canonical-Host': CANONICAL_HOST,
           'X-Staging-Host': STAGING_HOST,
-          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3'
+          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.4'
         }
       }
     );
@@ -1175,7 +1175,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
       headers.set('X-Environment', 'production');
     }
 
-    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.3');
+    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.4');
     headers.set('Alt-Svc', 'h3=":443"; ma=86400');
     headers.set('Cache-Tag', 'lodha-altero-main, lodha-altero-root, lodha-altero-pune, lodha-altero-wakad, lodha-altero-west-pune, lodha-altero-hinjewadi, lodha-altero-baner, lodha-altero-ecosystem');
     headers.set('X-Viewer-Country', viewerCountry);
@@ -1314,7 +1314,6 @@ Please connect me with the sales director and share official MahaRERA P521000796
         })
         .on('head', {
           element(el) {
-            el.prepend('<meta name="google-site-verification" content="7GXqitp4hGBCcyWfSC0SwGGKINHqogR716eQEiD0vWA">\n<meta name="google-site-verification" content="QFK7VqRHrq-mZJgA2maflTA7RLYKX1hvCK8B2djWkqI">\n', { html: true });
             el.append('<meta name="edge-rendered" content="cloudflare-worker-pune-optimized">', { html: true });
             el.append(`<meta name="viewer-country" content="${viewerCountry}">`, { html: true });
             el.append(`<meta name="viewer-city" content="${viewerCity}">`, { html: true });
