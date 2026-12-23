@@ -163,7 +163,7 @@ export default {
       'purge', 'nocache', 'force'
     ];
     trackingParams.forEach(p => cleanCacheUrl.searchParams.delete(p));
-    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.5');
+    cleanCacheUrl.searchParams.set('__cf_ver', 'v4.6');
     cleanCacheUrl.searchParams.set('__cf_aud', audienceSegment);
     cleanCacheUrl.searchParams.sort();
     const cacheKey = new Request(cleanCacheUrl.toString(), request);
@@ -609,7 +609,7 @@ export default {
             const list = [new Request(baseUri)];
             for (const aud of audienceList) {
               const u = new URL(baseUri);
-              u.searchParams.set('__cf_ver', 'v4.5');
+              u.searchParams.set('__cf_ver', 'v4.6');
               u.searchParams.set('__cf_aud', aud);
               list.push(new Request(u.toString()));
             }
@@ -695,7 +695,7 @@ export default {
         },
         "authorizedChannelPartner": {
           "@type": "RealEstateAgent",
-          "name": "PropSmart Realty",
+          "name": "Lodha Preferred Partner",
           "identifier": "A031262401295",
           "license": "MahaRERA Registration No. A031262401295",
           "verificationUrl": "https://maharera.maharashtra.gov.in"
@@ -875,10 +875,10 @@ export default {
             ? phone
             : (phone.length === 10 && /^[6-9]/.test(phone) ? `+91 ${phone}` : `+${phone}`);
 
-          // 3. Asynchronously dispatch lead notification email to propsmartrealty@gmail.com
+          // 3. Asynchronously dispatch lead notification email to advisory@newlaunches.in
           const emailPayload = {
             _subject: `New VIP Lead [${leadId}]: Lodha Altero Wakad - ${name} (${formattedPhone})`,
-            _replyto: (email && email.includes('@')) ? email : 'propsmartrealty@gmail.com',
+            _replyto: (email && email.includes('@')) ? email : 'advisory@newlaunches.in',
             _template: 'table',
             _captcha: 'false',
             Project: 'Lodha Altero Wakad, Pune',
@@ -895,7 +895,7 @@ export default {
             Direct_WhatsApp: `https://wa.me/917744009295?text=${encodeURIComponent(`Hi ${name}, confirming your enquiry for Lodha Altero Wakad [Ref: ${leadId}].`)}`
           };
 
-          const emailPromise = fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+          const emailPromise = fetch('https://formsubmit.co/ajax/advisory@newlaunches.in', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -931,9 +931,9 @@ Please connect me with the sales director and share official MahaRERA P521000796
             edgeTimestamp,
             country: viewerCountry,
             city: viewerCity,
-            emailDispatchedTo: 'propsmartrealty@gmail.com',
+            emailDispatchedTo: 'advisory@newlaunches.in',
             whatsappRedirectUrl,
-            message: 'Priority allocation registered under MahaRERA P52100079692. Lead sent to propsmartrealty@gmail.com.'
+            message: 'Priority allocation registered under MahaRERA P52100079692. Lead sent to advisory@newlaunches.in.'
           }), {
             status: 200,
             headers: {
@@ -993,7 +993,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
         progHeaders.set('X-Environment', 'production');
       }
 
-      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.5');
+      progHeaders.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.6');
       progHeaders.set('X-Canonical-Host', CANONICAL_HOST);
       progHeaders.set('X-Staging-Host', STAGING_HOST);
       progHeaders.set('X-Subdomain-Hardening', 'Enforced-altero.newlaunches.in-and-alterowakad.pages.dev');
@@ -1111,7 +1111,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
           'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
           'X-Canonical-Host': CANONICAL_HOST,
           'X-Staging-Host': STAGING_HOST,
-          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.5'
+          'X-Edge-Engine': 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.6'
         }
       }
     );
@@ -1175,7 +1175,7 @@ Please connect me with the sales director and share official MahaRERA P521000796
       headers.set('X-Environment', 'production');
     }
 
-    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.5');
+    headers.set('X-Edge-Engine', 'Cloudflare-Ultra-Hardened-Edge-Worker-v4.6');
     headers.set('Alt-Svc', 'h3=":443"; ma=86400');
     headers.set('Cache-Tag', 'lodha-altero-main, lodha-altero-root, lodha-altero-pune, lodha-altero-wakad, lodha-altero-west-pune, lodha-altero-hinjewadi, lodha-altero-baner, lodha-altero-ecosystem');
     headers.set('X-Viewer-Country', viewerCountry);

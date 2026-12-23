@@ -1871,13 +1871,13 @@ function initFormHandlers() {
         const refIdEl = document.getElementById('bookingRefId');
         if (refIdEl) refIdEl.innerText = activeRefId;
 
-        // Client-side redundant email notification to propsmartrealty@gmail.com
-        fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+        // Client-side redundant email notification to advisory@newlaunches.in
+        fetch('https://formsubmit.co/ajax/advisory@newlaunches.in', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             _subject: `New VIP Lead [${activeRefId}]: Lodha Altero Wakad - ${cleanName} (${validPhone})`,
-            _replyto: cleanEmail || 'propsmartrealty@gmail.com',
+            _replyto: cleanEmail || 'advisory@newlaunches.in',
             _template: 'table',
             _captcha: 'false',
             Project: 'Lodha Altero Wakad, Pune',
