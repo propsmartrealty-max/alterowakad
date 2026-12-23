@@ -358,6 +358,52 @@ export default {
       }
     }
 
+    if (pathname === '/feed.json') {
+      const feedJson = {
+        version: 'https://jsonfeed.org/version/1.1',
+        title: 'Lodha Altero Wakad Pune — Official Updates & Research',
+        home_page_url: `https://${CANONICAL_HOST}/`,
+        feed_url: `https://${CANONICAL_HOST}/feed.json`,
+        description: 'MahaRERA P52100079692 verified updates, floor plans, pricing, and West Pune luxury real estate research for Lodha Altero, Wakad.',
+        language: 'en-IN',
+        items: [
+          {
+            id: `https://${CANONICAL_HOST}/`,
+            url: `https://${CANONICAL_HOST}/`,
+            title: 'Lodha Altero, Kaspate Wasti, Wakad Pune — 3, 3.5, 4 & 5 BHK Sky Residences',
+            summary: 'G+37 sky sanctuary with 25,000 sq.ft. rooftop sky club, 50m heated infinity pool, starting ₹2.09 Cr*. MahaRERA: P52100079692.',
+            image: `https://${CANONICAL_HOST}/assets/hero_banner.jpg`,
+            date_published: '2026-12-23T08:00:00+05:30'
+          },
+          ...Object.entries(ARTICLES_MAP).map(([slug, art]) => ({
+            id: `https://${CANONICAL_HOST}${slug}`,
+            url: `https://${CANONICAL_HOST}${slug}`,
+            title: art.title || slug,
+            summary: art.description || '',
+            date_published: '2026-12-23T09:00:00+05:30'
+          }))
+        ]
+      };
+      return new Response(JSON.stringify(feedJson, null, 2), {
+        status: 200,
+        headers: { 'Content-Type': 'application/feed+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*' }
+      });
+    }
+
+    if (pathname === '/.well-known/api-catalog') {
+      const cat = {
+        linkset: [{
+          anchor: `https://${CANONICAL_HOST}/`,
+          'service-doc': [{ href: `https://${CANONICAL_HOST}/llms.txt`, type: 'text/plain' }],
+          status: [{ href: `https://${CANONICAL_HOST}/_edge/health`, type: 'application/json' }]
+        }]
+      };
+      return new Response(JSON.stringify(cat, null, 2), {
+        status: 200,
+        headers: { 'Content-Type': 'application/linkset+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*', 'X-Robots-Tag': 'noindex' }
+      });
+    }
+
     // =========================================================================
     // 3b. Dynamic Domain-Aware Robots.txt & Static Sitemaps Normalization
     // =========================================================================
@@ -1263,6 +1309,9 @@ Please connect me with the sales director and share official MahaRERA P521000796
         ? `https://${CANONICAL_HOST}${cleanSlug}`
         : (POLICY_SLUGS[cleanSlug] ? `https://${CANONICAL_HOST}${cleanSlug}` : `https://${CANONICAL_HOST}/`);
       headers.append('Link', `<${liveCanonical}>; rel="canonical"`);
+      headers.append('Link', '</.well-known/api-catalog>; rel="api-catalog"');
+      headers.append('Link', '</llms.txt>; rel="service-doc"; type="text/plain"');
+      headers.append('Link', '</sitemap_index.xml>; rel="describedby"; type="application/xml"');
       headers.set('CDN-Cache-Control', 'max-age=604800, stale-while-revalidate=86400, stale-if-error=604800');
       headers.set('Vary', 'Accept-Encoding, Accept, cf-ipcountry');
 
