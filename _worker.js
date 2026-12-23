@@ -375,11 +375,11 @@ export default {
             image: `https://${CANONICAL_HOST}/assets/hero_banner.jpg`,
             date_published: '2026-12-23T08:00:00+05:30'
           },
-          ...Object.entries(ARTICLES_MAP).map(([slug, art]) => ({
+          ...Object.entries(ARTICLE_SLUGS).map(([slug, art]) => ({
             id: `https://${CANONICAL_HOST}${slug}`,
             url: `https://${CANONICAL_HOST}${slug}`,
             title: art.title || slug,
-            summary: art.description || '',
+            summary: art.desc || '',
             date_published: '2026-12-23T09:00:00+05:30'
           }))
         ]
