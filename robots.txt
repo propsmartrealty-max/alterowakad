@@ -41,6 +41,7 @@ Disallow: /_edge/
 Disallow: /sitemaps/
 Disallow: /sitemap-programmatic.xml
 Disallow: /lodha_
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 # ==============================================================================
 # 2. Microsoft Bing & Yahoo Ecosystem
@@ -102,6 +103,7 @@ Allow: /articles/
 Allow: /assets/
 Allow: /_edge/knowledge-graph.json
 Disallow: /sitemaps/
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 # ==============================================================================
 # 5. Parasitic Scrapers & Bad Bots Blocked (Bandwidth & Server Priority Guard)
@@ -143,6 +145,7 @@ Disallow: /_edge/
 Disallow: /sitemaps/
 Disallow: /sitemap-programmatic.xml
 Disallow: /lodha_
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 # ==============================================================================
 # 7. Canonical Master Sitemap Index & Feed
